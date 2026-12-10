@@ -23,6 +23,7 @@ struct ContentView: View {
     }
     
     @FocusState private var isAmountFocused : Bool
+    @FocusState private var isPeopleFocused : Bool
     
     func resetAllFields() {
         amount = 0.0
@@ -39,6 +40,7 @@ struct ContentView: View {
                 }
                 Section(header: Text("Number of people")) {
                     TextField("Enter Number Of People", value: $numberOfPeople, format: .number)
+                        .focused($isPeopleFocused)
                 }
                 Section(header: Text("Tip")) {
                     Picker("Tip Percentage", selection: $selectedTipPercentage) {
@@ -70,9 +72,10 @@ struct ContentView: View {
             }
             .navigationTitle(Text("WeSplit"))
             .toolbar {
-                if (isAmountFocused) {
+                if (isAmountFocused || isPeopleFocused) {
                     Button("Done") {
                         isAmountFocused = false
+                        isPeopleFocused = false
                     }
                 }
             }
