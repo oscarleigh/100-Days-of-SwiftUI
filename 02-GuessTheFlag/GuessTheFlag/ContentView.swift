@@ -45,7 +45,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [.blue, .black], startPoint: .top, endPoint: .bottom)
-            //            Color(red:1.0, green:0.6, blue:0.0)
+//                        Color(red:1.0, green:0.6, blue:0.0)
                 .ignoresSafeArea()
             VStack {
                 VStack {
@@ -87,15 +87,15 @@ struct ContentView: View {
             .padding(.horizontal, 20)
         }
         
-//        .alert(scoreAlertHeading, isPresented: $showAlert) {
-//            Button() {
-//                askQuestion()
-//            } label: {
-//                Text("Continue")
-//            }
-//        } message: {
-//            Text("Score: \(score)\nHighscore: \(highscore)")
-//        }
+        .alert(scoreAlertHeading, isPresented: $showAlert) {
+            Button() {
+                
+            } label: {
+                Text("Continue")
+            }
+        } message: {
+            Text("Score: \(score)\nHighscore: \(highscore)")
+        }
     }
 }
 
