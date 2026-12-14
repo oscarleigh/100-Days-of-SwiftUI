@@ -14,6 +14,10 @@ struct ContentView: View {
     @State private var selectedTipPercentage : Int = 20
     @State private var tipAmounts : [Int] = [5, 10, 15, 20, 0]
     
+    private var useRedText : Bool {
+        selectedTipPercentage == 0
+    }
+    
     private var tipAmount : Double {
         amount * (Double(selectedTipPercentage) / 100)
     }
@@ -58,6 +62,7 @@ struct ContentView: View {
                     
                     Text((grandTotal / Double(numberOfPeople)), format: .currency(code: Locale.current.currency?.identifier ?? "USD")) + Text(" per person")
                 }
+                .foregroundStyle(useRedText ? .red : .black)
                 
                 Button {
                     resetAllFields()
