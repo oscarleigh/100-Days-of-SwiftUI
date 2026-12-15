@@ -4,11 +4,14 @@ My projects from [100 Days of SwiftUI](https://www.hackingwithswift.com/100/swif
 
 ## Projects
 
+Projects without a number are challenges from the course's review days, which I built from scratch without a tutorial.
+
 | # | Project | What it does | What I practised |
 |---|---|---|---|
 | 1 | [WeSplit](01-WeSplit) | Adds a tip to a bill and splits the total between any number of people | Forms, `@State`, `@FocusState`, computed properties, currency formatting |
 | 2 | [GuessTheFlag](02-GuessTheFlag) | A flag quiz that tracks your current streak and high score | Stacks, image buttons, gradients, materials |
 | 3 | [ViewsAndModifiers](03-ViewsAndModifiers) | Explores how SwiftUI views and modifiers work | View composition, custom modifiers and containers |
+| | [RockPaperScissors](RockPaperScissors) | A brain-training game: the app picks a move and tells you to win or lose, and you have to choose the right answer | Building an app from scratch, `@State`, random values, conditional logic, alerts |
 | 4 | [BetterRest](04-BetterRest) (in progress) | Suggests a bedtime based on when you want to wake up, how much sleep you want and how much coffee you drink | `Stepper`, `DatePicker`, `Date` and `DateComponents`, Create ML, Core ML |
 
 ## Running a project
