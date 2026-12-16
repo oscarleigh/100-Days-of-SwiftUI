@@ -12,7 +12,8 @@ Projects without a number are challenges from the course's review days, which I 
 | 2 | [GuessTheFlag](02-GuessTheFlag) | A flag quiz that tracks your current streak and high score | Stacks, image buttons, gradients, materials |
 | 3 | [ViewsAndModifiers](03-ViewsAndModifiers) | Explores how SwiftUI views and modifiers work | View composition, custom modifiers and containers |
 | | [RockPaperScissors](RockPaperScissors) | A brain-training game: the app picks a move and tells you to win or lose, and you have to choose the right answer | Building an app from scratch, `@State`, random values, conditional logic, alerts |
-| 4 | [BetterRest](04-BetterRest) (in progress) | Suggests a bedtime based on when you want to wake up, how much sleep you want and how much coffee you drink | `Stepper`, `DatePicker`, `Date` and `DateComponents`, Create ML, Core ML |
+| 4 | [BetterRest](04-BetterRest) | Suggests a bedtime based on when you want to wake up, how much sleep you want and how much coffee you drink | `Stepper`, `DatePicker`, `Date` and `DateComponents`, Create ML, Core ML |
+| 5 | [WordScramble](05-WordScramble) (in progress) | Shows a random word and challenges you to make as many new words as you can from its letters | `List`, loading files from the app bundle, string methods, `UITextChecker`, `onAppear` |
 
 ## Running a project
 
