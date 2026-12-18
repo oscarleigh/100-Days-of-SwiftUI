@@ -10,6 +10,9 @@ struct ContentView: View {
     @State private var errorMessage = ""
     @State private var showingError = false
     
+    @State private var score = 0
+    @State private var wordScore = 0
+    
     var body: some View {
         NavigationStack {
             List {
@@ -18,7 +21,7 @@ struct ContentView: View {
                         .textInputAutocapitalization(.never)
                 }
                 
-                Section {
+                Section("Score: \(score)") {
                     ForEach(usedWords, id: \.self) { word in
                         HStack {
                             Image(systemName: "\(word.count).circle")
@@ -35,6 +38,10 @@ struct ContentView: View {
             } message: {
                 Text(errorMessage)
             }
+            
+            .toolbar {
+                Button("New Game", action: startGame)
+            }
         }
     }
     
@@ -42,6 +49,11 @@ struct ContentView: View {
         let answer = newWord.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard answer.count > 0 else { return }
+        
+        guard isNotStartWord(word: answer) else {
+            wordError(title: "Word is start word", message: "Be more original.")
+            return
+        }
         
         guard isOriginal(word: answer) else {
             wordError(title: "Word used alread", message: "Be more original.")
@@ -58,14 +70,25 @@ struct ContentView: View {
             return
         }
         
-        withAnimation {
-            usedWords.insert(answer, at: 0)
+        guard isLongEnough(word: answer) else {
+            wordError(title: "Word too short", message: "Word must be longer than 2 characters")
+            return
         }
         
+        wordScore = factorial(n: newWord.count)
+        
+        withAnimation {
+            usedWords.insert("\(answer) (\(wordScore))", at: 0)
+        }
+        
+        score = score + wordScore
         newWord = ""
     }
     
     func startGame() {
+        usedWords = [String]()
+        score = 0
+        
         if let startWordsURL = Bundle.main.url(forResource: "start", withExtension: ".txt") {
             if let startWords = try? String(contentsOf: startWordsURL, encoding: .utf8) {
                 let allWords = startWords.components(separatedBy: "\n")
@@ -102,10 +125,26 @@ struct ContentView: View {
         return misspelledRange.location == NSNotFound
     }
     
+    func isLongEnough(word: String) -> Bool {
+        return (word.count > 2)
+    }
+    
+    func isNotStartWord(word: String) -> Bool {
+        return !(word == rootWord)
+    }
+    
     func wordError(title: String, message:String) {
         errorTitle = title
         errorMessage = message
         showingError = true
+    }
+    
+    func factorial(n: Int) -> Int {
+        if n == 1 {
+            return 1
+        }
+        
+        return (n * factorial(n: n-1))
     }
 }
 
