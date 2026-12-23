@@ -45,6 +45,10 @@
         @State private var scoreAlertHeading = ""
         @State private var showAlert = false
         
+        @State private var rotationAmount = [0.0, 0.0, 0.0]
+        @State private var opacity = [1.0, 1.0, 1.0]
+        @State private var scale = [1.0, 1.0, 1.0]
+        
         
         
         func chooseFlag(_ number: Int) {
@@ -56,13 +60,34 @@
                 scoreAlertHeading = "Incorrect Flag Chosen"
                 score = 0
             }
-            askQuestion()
             showAlert = true
         }
         
+        func animateFlag(_ number: Int) {
+            withAnimation {
+                rotationAmount[number] = 360
+                opacity[(number + 1) % 3] = 0.25
+                opacity[(number + 2) % 3] = 0.25
+                
+                scale[(number + 1) % 3] = 0.75
+                scale[(number + 2) % 3] = 0.75
+            }
+        }
+        
         func askQuestion() {
-            countries.shuffle()
-            correctAnswer = Int.random(in: 0...2)
+            withAnimation(.linear(duration: 0.2)) {
+                opacity = [0, 0, 0]
+            } completion: {
+                countries.shuffle()
+                correctAnswer = Int.random(in: 0...2)
+                
+                rotationAmount = [0.0, 0.0, 0.0]
+                scale = [1.0, 1.0, 1.0]
+                
+                withAnimation(.linear(duration: 0.5)) {
+                    opacity = [1, 1, 1]
+                }
+            }
         }
         
         func updateHighScore() {
@@ -89,10 +114,14 @@
                         VStack(spacing: 30) {
                             ForEach (0..<3) { number in
                                 Button {
+                                    animateFlag(number)
                                     chooseFlag(number)
                                 } label: {
                                     FlagImage(countries: countries, number: number)
                                 }
+                               .rotation3DEffect(.degrees(rotationAmount[number]), axis: (0, 1, 0))
+                               .opacity(opacity[number])
+                               .scaleEffect(scale[number])
                             }
                         }
                         
@@ -112,7 +141,7 @@
             
             .alert(scoreAlertHeading, isPresented: $showAlert) {
                 Button() {
-                    
+                    askQuestion()
                 } label: {
                     Text("Continue")
                 }
