@@ -4,7 +4,7 @@ My projects from [100 Days of SwiftUI](https://www.hackingwithswift.com/100/swif
 
 ## Projects
 
-Projects without a number are challenges from the course's review days, which I built from scratch without a tutorial.
+Projects without a number are challenges from the course's review days, which I built from scratch without a tutorial. Some projects are technique projects which involve revisiting an older project to employ new techniques.
 
 | # | Project | What it does | What I practised |
 |---|---|---|---|
