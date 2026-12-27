@@ -14,6 +14,7 @@ struct QuestionView: View {
     @State private var finalQuestion = false
     
     @State private var testComplete = false
+    @FocusState private var answerFocused: Bool
     
     @Binding var questions: [Question]
     
@@ -31,13 +32,20 @@ struct QuestionView: View {
     
     var body: some View {
         NavigationStack {
-            Text("Question \(questionNumber)")
+            Text("Question \(questionNumber+1) / \(questions.count)")
+                .fontWeight(.bold)
+                .padding(.bottom, 5)
             Text("Score \(score)")
+                .padding(.bottom)
+            
+            
             Text(questions[questionNumber].text)
+                .font(.largeTitle)
             
             TextField("_", value: $questions[questionNumber].userAnswer, format: .number)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.center)
+                .focused($answerFocused)
             
             if !finalQuestion {
                 Button {
@@ -48,7 +56,7 @@ struct QuestionView: View {
                 }
                 .padding(.vertical, 15)
                 .listRowBackground(Color.clear)
-                .background(.red)
+                .background(.blue)
                 .foregroundStyle(.white)
                 .clipShape(.rect(cornerRadius: 10))
                 .padding(.horizontal, 60)
@@ -71,6 +79,9 @@ struct QuestionView: View {
                 .navigationDestination(isPresented:$testComplete) {
                 ContentView()
             }
+                .onAppear {
+                    answerFocused = true
+                }
             
         }
     }
