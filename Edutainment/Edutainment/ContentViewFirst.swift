@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ContentView: View {
+struct ContentViewFirst: View {
     
     @State private var table = 6
     @State private var numberOfQuestions = 10
@@ -112,5 +112,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentViewFirst()
 }
