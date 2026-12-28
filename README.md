@@ -1,10 +1,12 @@
 # 100 Days of SwiftUI
 
-My projects from [100 Days of SwiftUI](https://www.hackingwithswift.com/100/swiftui), Paul Hudson's free course on building apps with Swift and SwiftUI. Each folder holds a separate Xcode project.
+My projects from [100 Days of SwiftUI](https://www.hackingwithswift.com/100/swiftui), Paul Hudson's free course on building apps with Swift and SwiftUI. Each folder holds a separate Xcode project except the technique projects, which have a README describing what I changed in earlier projects.
 
 ## Projects
 
-Projects without a number are challenges from the course's review days, which I built from scratch without a tutorial. Some projects are technique projects which involve revisiting an older project to employ new techniques.
+Projects without a number are challenges from the course's review days, which I built from scratch without a tutorial. 
+
+Some projects are technique projects which involve revisiting an older project to employ new techniques.
 
 | # | Project | What it does | What I practised |
 |---|---|---|---|
@@ -15,7 +17,8 @@ Projects without a number are challenges from the course's review days, which I 
 | 4 | [BetterRest](04-BetterRest) | Suggests a bedtime based on when you want to wake up, how much sleep you want and how much coffee you drink | `Stepper`, `DatePicker`, `Date` and `DateComponents`, Create ML, Core ML |
 | 5 | [WordScramble](05-WordScramble) | Shows a random word and challenges you to make as many new words as you can from its letters | `List`, loading files from the app bundle, string methods, `UITextChecker`, `onAppear` |
 | 6 | [Animation](06-Animation) | Explores how SwiftUI animates changes to views | Implicit and explicit animations, `withAnimation`, animating bindings, `DragGesture`, transitions, custom transitions with `ViewModifier` |
-| | [Edutainment](Edutainment) (in progress) | A times tables game: choose which table to practise and how many questions to answer | Building an app from scratch, `Stepper`, `@State`, arrays, random values, animation |
+| | [Edutainment](Edutainment) | A times tables game: choose which table to practise and how many questions to answer | Building an app from scratch, `Stepper`, `@State`, arrays, random values, animation |
+| 7 | [iExpense](07-iExpense) (in progress) | Tracks personal and business expenses | `@Observable`, sheets, deleting list items, `UserDefaults`, `Codable` |
 
 ## Running a project
 
