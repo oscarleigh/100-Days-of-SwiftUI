@@ -32,6 +32,13 @@ struct AddView: View {
                 
             }
             .navigationTitle("Add new expense")
+            
+            .toolbar {
+                Button("Save") {
+                    let item = ExpenseItem(name: name, type: type, amount: amount)
+                    expenses.items.append(item)
+                }
+            }
         }
     }
 }
