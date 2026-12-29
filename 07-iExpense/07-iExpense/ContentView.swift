@@ -15,6 +15,8 @@ class Expenses {
 struct ContentView: View {
     @State private var expenses = Expenses()
     
+    @State private var showingAddView = false
+    
     var body: some View {
         NavigationStack {
             List {
@@ -26,9 +28,12 @@ struct ContentView: View {
             .navigationTitle("iExpense")
             .toolbar {
                 Button("Add expense", systemImage: "plus") {
-                    let expense = ExpenseItem(name: "Test", type: "Personal", amount: 5)
-                    expenses.items.append(expense)
+                    showingAddView = true
                 }
+            }
+            
+            .sheet(isPresented: $showingAddView) {
+                AddView(expenses: expenses)
             }
         }
     }
