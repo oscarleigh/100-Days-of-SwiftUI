@@ -18,7 +18,8 @@ Some projects are technique projects which involve revisiting an older project t
 | 5 | [WordScramble](05-WordScramble) | Shows a random word and challenges you to make as many new words as you can from its letters | `List`, loading files from the app bundle, string methods, `UITextChecker`, `onAppear` |
 | 6 | [Animation](06-Animation) | Explores how SwiftUI animates changes to views | Implicit and explicit animations, `withAnimation`, animating bindings, `DragGesture`, transitions, custom transitions with `ViewModifier` |
 | | [Edutainment](Edutainment) | A times tables game: choose which table to practise and how many questions to answer | Building an app from scratch, `Stepper`, `@State`, arrays, random values, animation |
-| 7 | [iExpense](07-iExpense) (in progress) | Tracks personal and business expenses | `@Observable`, sheets, deleting list items, `UserDefaults`, `Codable` |
+| 7 | [iExpense](07-iExpense) | Tracks personal and business expenses in separate sections, styles amounts by size and saves them between launches | `@Observable`, sheets, `@Environment(\.dismiss)`, `List` sections, deleting list items, `UserDefaults`, `Codable`, `Identifiable`, `Locale` |
+| 8 | [Moonshot](08-Moonshot) (in progress) | Shows the history of NASA's Apollo missions and their astronauts | `GeometryReader`, `ScrollView`, `NavigationLink`, nested `Codable` data, grids |
 
 ## Running a project
 
