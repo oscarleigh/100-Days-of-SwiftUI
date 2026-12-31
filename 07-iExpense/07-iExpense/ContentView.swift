@@ -29,6 +29,45 @@ class Expenses {
     }
 }
 
+struct smallExpense : ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+    }
+}
+
+extension View {
+    func smallExpenseStyle() -> some View {
+        modifier(smallExpense())
+    }
+}
+
+struct mediumExpense : ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.title)
+    }
+}
+
+extension View {
+    func mediumExpenseStyle() -> some View {
+        modifier(mediumExpense())
+    }
+}
+
+struct largeExpense : ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.largeTitle)
+    }
+}
+
+extension View {
+    func largeExpenseStyle() -> some View {
+        modifier(largeExpense())
+    }
+}
+
 struct ContentView: View {
     @State private var expenses = Expenses()
     
@@ -48,7 +87,17 @@ struct ContentView: View {
                         
                         Spacer()
                         
-                        Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                        if item.amount < 10 {
+                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                .smallExpenseStyle()
+                        } else if item.amount < 100 {
+                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                .mediumExpenseStyle()
+                        } else {
+                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                .largeExpenseStyle()
+                        }
+                        
                     }
                 }
                 .onDelete(perform: removeItems)
