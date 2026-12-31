@@ -77,8 +77,8 @@ struct ContentView: View {
         expenses.items.filter {$0.type == "Personal"}
     }
     
-    var buisnessItems: [ExpenseItem] {
-        expenses.items.filter {$0.type == "Buisness"}
+    var businessItems: [ExpenseItem] {
+        expenses.items.filter {$0.type == "Business"}
     }
 
     
@@ -112,8 +112,8 @@ struct ContentView: View {
                     .onDelete {offsets in removeItems(at: offsets, from: personalItems)}
                 }
                 
-                Section(buisnessItems.count > 0 ? "Buisness" : "") {
-                    ForEach(buisnessItems) { item in
+                Section(businessItems.count > 0 ? "Business" : "") {
+                    ForEach(businessItems) { item in
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(item.name)
@@ -136,7 +136,7 @@ struct ContentView: View {
                             }
                         }
                     }
-                    .onDelete {offsets in removeItems(at: offsets, from: buisnessItems)}
+                    .onDelete {offsets in removeItems(at: offsets, from: businessItems)}
                 }
             }
             .navigationTitle("iExpense")
