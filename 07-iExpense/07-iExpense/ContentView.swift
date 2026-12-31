@@ -73,34 +73,71 @@ struct ContentView: View {
     
     @State private var showingAddView = false
     
+    var personalItems: [ExpenseItem] {
+        expenses.items.filter {$0.type == "Personal"}
+    }
+    
+    var buisnessItems: [ExpenseItem] {
+        expenses.items.filter {$0.type == "Buisness"}
+    }
+
+    
     var body: some View {
         NavigationStack {
             List {
-                ForEach(expenses.items) { item in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(item.name)
-                                .font(.headline)
+                Section(personalItems.count > 0 ? "Personal" : "") {
+                    ForEach(personalItems) { item in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(item.name)
+                                    .font(.headline)
+                                
+                                Text(item.type)
+                            }
                             
-                            Text(item.type)
+                            Spacer()
+                            
+                            if item.amount < 10 {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .smallExpenseStyle()
+                            } else if item.amount < 100 {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .mediumExpenseStyle()
+                            } else {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .largeExpenseStyle()
+                            }
                         }
-                        
-                        Spacer()
-                        
-                        if item.amount < 10 {
-                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
-                                .smallExpenseStyle()
-                        } else if item.amount < 100 {
-                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
-                                .mediumExpenseStyle()
-                        } else {
-                            Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
-                                .largeExpenseStyle()
-                        }
-                        
                     }
+                    .onDelete {offsets in removeItems(at: offsets, from: personalItems)}
                 }
-                .onDelete(perform: removeItems)
+                
+                Section(buisnessItems.count > 0 ? "Buisness" : "") {
+                    ForEach(buisnessItems) { item in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(item.name)
+                                    .font(.headline)
+                                
+                                Text(item.type)
+                            }
+                            
+                            Spacer()
+                            
+                            if item.amount < 10 {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .smallExpenseStyle()
+                            } else if item.amount < 100 {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .mediumExpenseStyle()
+                            } else {
+                                Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
+                                    .largeExpenseStyle()
+                            }
+                        }
+                    }
+                    .onDelete {offsets in removeItems(at: offsets, from: buisnessItems)}
+                }
             }
             .navigationTitle("iExpense")
             .toolbar {
@@ -115,8 +152,9 @@ struct ContentView: View {
         }
     }
     
-    func removeItems(at offset: IndexSet) {
-        expenses.items.remove(atOffsets: offset)
+    func removeItems(at offsets: IndexSet, from source: [ExpenseItem]) {
+        let ids = offsets.map { source[$0].id }
+        expenses.items.removeAll{ ids.contains($0.id) }
     }
 }
 
