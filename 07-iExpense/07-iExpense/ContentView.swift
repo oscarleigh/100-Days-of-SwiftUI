@@ -48,7 +48,7 @@ struct ContentView: View {
                         
                         Spacer()
                         
-                        Text(item.amount, format: .currency(code: "GBP"))
+                        Text(item.amount, format: .currency(code: Locale.current.currency?.identifier ?? "GBP"))
                     }
                 }
                 .onDelete(perform: removeItems)
